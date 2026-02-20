@@ -1,7 +1,16 @@
-import { error } from "node:console";
+import { Ship } from "./ship";
 
-export class Gameboard {
+class Gameboard {
   constructor() {
+    const ship2 = new Ship(2);
+    const ship3 = new Ship(3);
+    const ship4 = new Ship(4);
+
+    this.ships = [];
+    this.ships.push(ship2);
+    this.ships.push(ship3);
+    this.ships.push(ship4);
+
     const gameboard = [];
     for (let i = 0; i < 10; i++) {
       const row = [];
@@ -12,6 +21,9 @@ export class Gameboard {
     }
 
     this.gameboard = gameboard;
+    this.placeShip(ship2, [0, 0], [0, 1]);
+    this.placeShip(ship3, [1, 0], [1, 2]);
+    this.placeShip(ship4, [2, 0], [2, 3]);
 
     this.missedShot = [];
   }
@@ -41,5 +53,15 @@ export class Gameboard {
     }
   }
 
-  // Record if all ships are sunk?
+  checkAllSunk() {
+    this.ships.forEach((s) => {
+      if (!s.isSunk) {
+        return false;
+      }
+    });
+
+    return true;
+  }
 }
+
+export { Gameboard };
