@@ -1,4 +1,4 @@
-import { Ship } from "./script";
+import { Ship } from "./ship";
 
 test("New Ship properties", () => {
   const s = new Ship(4);

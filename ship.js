@@ -1,9 +1,11 @@
-class Ship {
+export class Ship {
   constructor(length) {
     this.length = length;
 
     this.hitTimes = 0;
     this.sunk = false;
+
+    this.coordinates = [];
   }
 
   hit() {
@@ -20,5 +22,3 @@ class Ship {
     return this.sunk;
   }
 }
-
-export { Ship };
