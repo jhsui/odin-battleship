@@ -10,6 +10,7 @@ class Game {
     const playerBoard = document.getElementById("player");
     const botBoard = document.getElementById("bot");
 
+    const turn = document.getElementById("turn");
     const resultDiv = document.getElementById("result");
 
     for (let i = 0; i < 100; i++) {
@@ -32,6 +33,10 @@ class Game {
           ) {
             div1.textContent = "Missed";
           }
+
+          playerBoard.style.pointerEvents = "none";
+          botBoard.style.pointerEvents = "auto";
+          turn.textContent = "Turn: Bot";
         },
         { once: true },
       );
@@ -56,6 +61,10 @@ class Game {
           ) {
             div2.textContent = "Missed";
           }
+
+          playerBoard.style.pointerEvents = "auto";
+          botBoard.style.pointerEvents = "none";
+          turn.textContent = "Turn: Player";
         },
         { once: true },
       );
@@ -69,14 +78,3 @@ class Game {
 const g = new Game();
 
 g.populateGameboard();
-
-const btn = document.getElementById("btn");
-const playerBoard = document.getElementById("player");
-
-btn.addEventListener("click", () => {
-  if (playerBoard.style.pointerEvents === "none") {
-    playerBoard.style.pointerEvents = "auto";
-  } else {
-    playerBoard.style.pointerEvents = "none";
-  }
-});
