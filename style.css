@@ -16,10 +16,6 @@
   aspect-ratio: 1 / 1;
 }
 
-#bot {
-  /* pointer-events: none; */
-}
-
 #player > div,
 #bot > div {
   aspect-ratio: 1 / 1;

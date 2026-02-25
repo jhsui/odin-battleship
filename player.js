@@ -4,10 +4,12 @@ class Player {
   constructor(type = true) {
     this.gameboard = new Gameboard();
 
-    if (type) {
+    if (type === true) {
       this.type = "real";
-    } else {
+    } else if (type === false) {
       this.type = "computer";
+    } else {
+      throw Error;
     }
   }
 }
