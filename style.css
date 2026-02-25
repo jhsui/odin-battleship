@@ -1,0 +1,21 @@
+#container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+}
+
+#player,
+#bot {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+
+  border: solid black;
+
+  aspect-ratio: 1 / 1;
+}
+
+#player > div,
+#bot > div {
+  aspect-ratio: 1 / 1;
+  border: solid black;
+}

@@ -4,6 +4,6 @@ console.log(this);
 
 const g = new Gameboard();
 
-test("Test receiveAttack()", () => {
-  //   expect(g.receiveAttack()).toBe();
-});
+// test("Test receiveAttack()", () => {
+//   //   expect(g.receiveAttack()).toBe();
+// });

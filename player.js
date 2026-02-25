@@ -1,9 +1,9 @@
-import { Gameboard } from "./gameboard";
+import { Gameboard } from "./gameboard.js";
 
 class Player {
-  constructor(type) {
+  constructor() {
     this.gameboard = new Gameboard();
-
-    this.type = type;
   }
 }
+
+export { Player };

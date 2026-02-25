@@ -1,4 +1,4 @@
-import { Ship } from "./ship";
+import { Ship } from "./ship.js";
 
 class Gameboard {
   constructor() {
@@ -25,7 +25,9 @@ class Gameboard {
     this.placeShip(ship3, [1, 0], [1, 2]);
     this.placeShip(ship4, [2, 0], [2, 3]);
 
-    this.missedShot = [];
+    // this.missedShot = [];
+
+    this.sunkShips = [];
   }
 
   placeShip(ship, coorStart, coorEnd) {
@@ -45,9 +47,15 @@ class Gameboard {
   receiveAttack(coorShot) {
     if (this.gameboard[coorShot[0]][coorShot[1]] instanceof Ship) {
       this.gameboard[coorShot[0]][coorShot[1]].hit();
+
+      if (this.gameboard[coorShot[0]][coorShot[1]].isSunk()) {
+        this.sunkShips.push(this.gameboard[coorShot[0]][coorShot[1]]);
+      }
+      return true;
     } else if (this.gameboard[coorShot[0]][coorShot[1]] === null) {
       //missed shot
-      this.missedShot.push[coorShot];
+      // this.missedShot.push[coorShot];
+      return false;
     } else {
       throw Error;
     }
