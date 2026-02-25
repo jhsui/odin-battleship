@@ -2,6 +2,8 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 5rem;
+
+  /* width: 20rem; */
 }
 
 #player,
@@ -12,6 +14,10 @@
   border: solid black;
 
   aspect-ratio: 1 / 1;
+}
+
+#bot {
+  /* pointer-events: none; */
 }
 
 #player > div,

@@ -70,4 +70,13 @@ const g = new Game();
 
 g.populateGameboard();
 
-// export { Game };
+const btn = document.getElementById("btn");
+const playerBoard = document.getElementById("player");
+
+btn.addEventListener("click", () => {
+  if (playerBoard.style.pointerEvents === "none") {
+    playerBoard.style.pointerEvents = "auto";
+  } else {
+    playerBoard.style.pointerEvents = "none";
+  }
+});
