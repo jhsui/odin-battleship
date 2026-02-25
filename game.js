@@ -26,6 +26,10 @@ class Game {
             if (this.play1.gameboard.sunkShips.length === 3) {
               console.log("Player 2 win!");
               resultDiv.textContent += " Player 2 win!";
+              turn.textContent = "Game Over";
+              playerBoard.style.pointerEvents = "none";
+              botBoard.style.pointerEvents = "none";
+              return;
             }
           } else if (
             this.play1.gameboard.receiveAttack([Math.floor(i / 10), i % 10]) ===
@@ -54,6 +58,11 @@ class Game {
             if (this.play2.gameboard.sunkShips.length === 3) {
               console.log("Player 1 win!");
               resultDiv.textContent += " Player 1 win!";
+
+              turn.textContent = "Game Over";
+              playerBoard.style.pointerEvents = "none";
+              botBoard.style.pointerEvents = "none";
+              return;
             }
           } else if (
             this.play2.gameboard.receiveAttack([Math.floor(i / 10), i % 10]) ===
@@ -76,5 +85,4 @@ class Game {
 }
 
 const g = new Game();
-
 g.populateGameboard();
