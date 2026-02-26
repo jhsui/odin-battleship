@@ -8,6 +8,7 @@ class Player {
       this.type = "real";
     } else if (type === false) {
       this.type = "computer";
+      this.botClicked = [];
     } else {
       throw Error;
     }

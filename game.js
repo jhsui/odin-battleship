@@ -30,11 +30,11 @@ class Game {
     if (player.type === "real") {
       this.playerBoard.style.pointerEvents = "none";
       this.botBoard.style.pointerEvents = "auto";
-      this.turnDiv.textContent = "Turn: Bot";
+      this.turnDiv.textContent = "Turn: Player";
     } else {
       this.playerBoard.style.pointerEvents = "auto";
       this.botBoard.style.pointerEvents = "none";
-      this.turnDiv.textContent = "Turn: Player";
+      this.turnDiv.textContent = "Turn: Bot";
     }
   }
 
@@ -54,21 +54,50 @@ class Game {
     this.changeTurn(player);
   }
 
+  botPlay(player) {
+    if (player.type !== "computer") {
+      throw Error;
+    }
+
+    function getRandomInt(min, max) {
+      const minCeiled = Math.ceil(min);
+      const maxFloored = Math.floor(max);
+      return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
+      // The maximum is exclusive and the minimum is inclusive
+    }
+
+    let index = getRandomInt(0, 100);
+
+    while (player.botClicked.includes(index)) {
+      index = getRandomInt(0, 100);
+    }
+
+    this.playerBoard.children[index].click();
+    player.botClicked.push(index);
+  }
+
   populateGameboard() {
     for (let i = 0; i < 100; i++) {
       const div1 = document.createElement("div");
       div1.textContent = i;
       div1.addEventListener(
         "click",
-        () => this.playerChess(div1, i, this.player1),
+        () => {
+          // player's gameboard is clicked by BOT
+          this.playerChess(div1, i, this.player1);
+        },
         { once: true },
       );
 
+      // div2 is for player
       const div2 = document.createElement("div");
       div2.textContent = i;
       div2.addEventListener(
         "click",
-        () => this.playerChess(div2, i, this.player2),
+        () => {
+          this.playerChess(div2, i, this.player2);
+          this.botPlay(this.player2);
+        },
         { once: true },
       );
 
