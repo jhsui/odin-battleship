@@ -19,5 +19,10 @@
 #player > div,
 #bot > div {
   aspect-ratio: 1 / 1;
-  border: solid black;
+  border: solid white;
+}
+
+* {
+  color: white;
+  background-color: black;
 }

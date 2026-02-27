@@ -1,4 +1,5 @@
 import { Player } from "./player.js";
+import { shipSubmit } from "./ship-submit.js";
 
 class Game {
   constructor() {
@@ -40,7 +41,7 @@ class Game {
 
   playerChess(div, i, player) {
     if (player.gameboard.receiveAttack([Math.floor(i / 10), i % 10])) {
-      div.textContent = "Boom!";
+      div.textContent = "💥";
       if (player.gameboard.sunkShips.length === 3) {
         this.gameIsOver(player.type);
         return;
@@ -48,7 +49,7 @@ class Game {
     } else if (
       player.gameboard.receiveAttack([Math.floor(i / 10), i % 10]) === false
     ) {
-      div.textContent = "Missed";
+      div.textContent = "✅";
     }
 
     this.changeTurn(player);
@@ -106,6 +107,14 @@ class Game {
     }
   }
 
+  addShipSubmitter() {
+    const shipSubmitter = document.getElementById("ship-submitter-button");
+
+    shipSubmitter.addEventListener("click", () => {
+      shipSubmit(this.player1);
+    });
+  }
+
   // make the ‘computer’ players capable of making random plays
 
   // Finish it up by implementing a system that allows players to place their ships.
@@ -113,3 +122,4 @@ class Game {
 
 const g = new Game();
 g.populateGameboard();
+g.addShipSubmitter();

@@ -1,36 +1,97 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
 
-    <script type="module" src="game.js" defer></script>
-    <link rel="stylesheet" href="style.css" />
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
 
-  <body>
-    <h1>Battle Ship</h1>
-    <div id="turn">Turn:</div>
+  <script type="module" src="game.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
 
-    <br />
-    <br />
+<body>
+  <h1>Battle Ship</h1>
+  <div id="turn">Turn:</div>
 
-    <div id="container">
-      <div>
-        <h3>Player's gameboard:</h3>
-        <div id="player"></div>
-      </div>
+  <br />
+  <br />
 
-      <div>
-        <h3>BOT's gameboard:</h3>
-        <div id="bot"></div>
-      </div>
+  <div id="ship-submitter">
+    Where do you want to place your ships?
+    <div>
+
+      <span>Ship Type:
+        <select id="ship-type">
+          <option value="">--Please choose an option--</option>
+          <option value="two">Length is 2</option>
+          <option value="three">Length is 3</option>
+          <option value="four">Length is 4</option>
+        </select>
+      </span>
+
+      <span>
+        Coordinate of the bow:
+        X:
+        <select id="x-coordinate">
+          <option value="">--Please choose an option--</option>
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+        </select>
+        Y:
+        <select id="y-coordinate">
+          <option value="">--Please choose an option--</option>
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+        </select>
+      </span>
+
+      <span>Ship's Heading
+        <select id="heading">
+          <option value="">--Please choose an option--</option>
+          <option value="north">North</option>
+          <option value="east">East</option>
+          <option value="south">South</option>
+          <option value="west">West</option>
+        </select>
+      </span>
+
+    </div>
+    <button id="ship-submitter-button" type="button">Submit</button>
+  </div>
+
+  <div id="container">
+    <div>
+      <h3>Player's gameboard:</h3>
+      <div id="player"></div>
     </div>
 
-    <br />
-    <br />
+    <div>
+      <h3>BOT's gameboard:</h3>
+      <div id="bot"></div>
+    </div>
+  </div>
 
-    <div id="result">Game Result:</div>
-  </body>
+  <br />
+  <br />
+
+  <div id="result">Game Result:</div>
+</body>
+
 </html>

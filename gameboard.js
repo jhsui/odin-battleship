@@ -1,16 +1,7 @@
 import { Ship } from "./ship.js";
 
 class Gameboard {
-  constructor() {
-    const ship2 = new Ship(2);
-    const ship3 = new Ship(3);
-    const ship4 = new Ship(4);
-
-    this.ships = [];
-    this.ships.push(ship2);
-    this.ships.push(ship3);
-    this.ships.push(ship4);
-
+  constructor(type) {
     const gameboard = [];
     for (let i = 0; i < 10; i++) {
       const row = [];
@@ -21,15 +12,32 @@ class Gameboard {
     }
 
     this.gameboard = gameboard;
-    this.placeShip(ship2, [0, 0], [0, 1]);
-    this.placeShip(ship3, [1, 0], [1, 2]);
-    this.placeShip(ship4, [2, 0], [2, 3]);
 
-    // this.missedShot = [];
+    this.ships = [];
+    if (type === "computer") {
+      this.botPlaceShip();
+    }
 
     this.sunkShips = [];
   }
 
+  botPlaceShip() {
+    const ship2 = new Ship(2);
+    const ship3 = new Ship(3);
+    const ship4 = new Ship(4);
+
+    this.ships.push(ship2);
+    this.ships.push(ship3);
+    this.ships.push(ship4);
+
+    // we can create random coordinates for bot here
+    this.placeShip(ship2, [0, 0], [0, 1]);
+    this.placeShip(ship3, [1, 0], [1, 2]);
+    this.placeShip(ship4, [2, 0], [2, 3]);
+  }
+
+  // what is this coorStart and coorEnd?
+  // the first is Y (but from top to bottom), the second is X
   placeShip(ship, coorStart, coorEnd) {
     if (coorStart[0] === coorEnd[0]) {
       for (let i = coorStart[1]; i <= coorEnd[1]; i++) {
@@ -53,8 +61,6 @@ class Gameboard {
       }
       return true;
     } else if (this.gameboard[coorShot[0]][coorShot[1]] === null) {
-      //missed shot
-      // this.missedShot.push[coorShot];
       return false;
     } else {
       throw Error;

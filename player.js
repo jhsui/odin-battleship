@@ -2,8 +2,6 @@ import { Gameboard } from "./gameboard.js";
 
 class Player {
   constructor(type = true) {
-    this.gameboard = new Gameboard();
-
     if (type === true) {
       this.type = "real";
     } else if (type === false) {
@@ -12,6 +10,16 @@ class Player {
     } else {
       throw Error;
     }
+
+    this.gameboard = new Gameboard(this.type);
+  }
+
+  // ?
+  playerPlaceShip(ship, coorSta, coorEnd) {
+    if (this.type !== "real") {
+      throw Error;
+    }
+    this.gameboard.placeShip(ship, coorSta, coorEnd);
   }
 }
 
