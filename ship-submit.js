@@ -26,6 +26,7 @@ const shipSubmit = function (player) {
 
     const shipSubmitter = document.getElementById("ship-submitter");
     shipSubmitter.appendChild(report);
+    return;
   }
 
   let ship;
@@ -61,6 +62,23 @@ const shipSubmit = function (player) {
   coorEnd.push(coorEndX);
 
   // TODO: check if placement is legit
+  coorEnd.forEach((c) => {
+    try {
+      if (c < 0 || c > 9) {
+        throw Error("Invalid placement!");
+      }
+    } catch (e) {
+      console.log(e.message);
+
+      const report = document.createElement("div");
+      report.textContent = "Invalid placement!";
+      report.style.color = "red";
+
+      const shipSubmitter = document.getElementById("ship-submitter");
+      shipSubmitter.appendChild(report);
+      return;
+    }
+  });
 
   // create a new gameboard without populate it!?
   // clear gameboard first!?

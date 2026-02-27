@@ -13,14 +13,6 @@ class Player {
 
     this.gameboard = new Gameboard(this.type);
   }
-
-  // ?
-  playerPlaceShip(ship, coorSta, coorEnd) {
-    if (this.type !== "real") {
-      throw Error;
-    }
-    this.gameboard.placeShip(ship, coorSta, coorEnd);
-  }
 }
 
 export { Player };
