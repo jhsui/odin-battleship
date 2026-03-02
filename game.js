@@ -139,13 +139,13 @@ class Game {
           this.player1.gameboard.ships.length !==
           this.player2.gameboard.ships.length
         ) {
-          throw Error("Please place all ships");
+          throw Error("Please place all three ships");
         }
       } catch (e) {
         console.log(e.message);
 
         const report = document.createElement("div");
-        report.textContent = "Please place all ships";
+        report.textContent = "Please place all three ships";
         report.style.color = "red";
 
         const shipSubmitter = document.getElementById("ship-submitter");

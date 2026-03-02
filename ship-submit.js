@@ -4,6 +4,12 @@ const shipSubmit = function (player) {
   if (player.type !== "real") {
     throw Error;
   }
+  const shipSubmitter = document.getElementById("ship-submitter");
+
+  // remove the past error message in report
+  if (shipSubmitter.querySelector(".placement-error")) {
+    shipSubmitter.querySelector(".placement-error").remove();
+  }
 
   const shipType = document.getElementById("ship-type").value;
 
@@ -15,16 +21,18 @@ const shipSubmit = function (player) {
 
   try {
     if (shipType === "" || X === "" || Y === "" || heading === "") {
-      throw Error("Ship parameter missing!");
+      throw Error("❌ Ship parameter missing");
     }
   } catch (e) {
     console.log(e.message);
 
     const report = document.createElement("div");
-    report.textContent = "Ship parameter missing!";
-    report.style.color = "red";
 
-    const shipSubmitter = document.getElementById("ship-submitter");
+    report.textContent = "❌ Ship parameter missing";
+    report.style.color = "red";
+    report.classList.add("placement-error");
+
+    // shipSubmitter = document.getElementById("ship-submitter");
     shipSubmitter.appendChild(report);
     return;
   }
@@ -61,24 +69,45 @@ const shipSubmit = function (player) {
   coorEnd.push(coorEndY);
   coorEnd.push(coorEndX);
 
-  // TODO: check if placement is legit
-  coorEnd.forEach((c) => {
-    try {
-      if (c < 0 || c > 9) {
-        throw Error("Invalid placement!");
-      }
-    } catch (e) {
-      console.log(e.message);
+  // check if placement is legit
+  const isInvalid = coorEnd.some((c) => c < 0 || c > 9);
 
-      const report = document.createElement("div");
-      report.textContent = "Invalid placement!";
-      report.style.color = "red";
-
-      const shipSubmitter = document.getElementById("ship-submitter");
-      shipSubmitter.appendChild(report);
-      return;
+  try {
+    if (isInvalid) {
+      throw Error("❌ Invalid placement");
     }
-  });
+  } catch (e) {
+    console.log(e.message);
+
+    const report = document.createElement("div");
+
+    report.textContent = "❌ Invalid placement";
+    report.style.color = "red";
+    report.classList.add("placement-error");
+
+    shipSubmitter.appendChild(report);
+    return;
+  }
+
+  // coorEnd.forEach((c) => {
+  //   try {
+  //     if (c < 0 || c > 9) {
+  //       throw Error("Invalid placement!");
+  //     }
+  //   } catch (e) {
+  //     console.log(e.message);
+
+  //     const report = document.createElement("div");
+
+  //     report.textContent = "❌Invalid placement!";
+  //     report.style.color = "red";
+  //     report.classList.add("placement-error");
+
+  //     // shipSubmitter = document.getElementById("ship-submitter");
+  //     shipSubmitter.appendChild(report);
+  //     return;
+  //   }
+  // });
 
   console.log(coorStart);
   console.log(coorEnd);
@@ -86,7 +115,6 @@ const shipSubmit = function (player) {
 
   player.gameboard.ships.push(ship);
   // TODO: disable duplicate ships and duplicate placement
-  // TODO: remove the past error message in report
 };
 
 export { shipSubmit };
