@@ -1,5 +1,4 @@
 import { Player } from "./player.js";
-import { shipSubmit } from "./ship-submit.js";
 
 class Game {
   constructor() {
@@ -55,6 +54,7 @@ class Game {
     this.changeTurn(player);
   }
 
+  // BOT has clicked which one of the player's gameboard
   botPlay(player) {
     if (player.type !== "computer") {
       throw Error;
@@ -78,6 +78,7 @@ class Game {
   }
 
   populateGameboard() {
+    // TODO: add gameboard based on player type (player/bot)
     for (let i = 0; i < 100; i++) {
       const div1 = document.createElement("div");
       div1.textContent = i;
@@ -86,6 +87,8 @@ class Game {
         () => {
           // player's gameboard is clicked by BOT
           this.playerChess(div1, i, this.player1);
+          // --delete
+          console.log("Bot clicked " + i);
         },
         { once: true },
       );
@@ -107,19 +110,34 @@ class Game {
     }
   }
 
-  addShipSubmitter() {
-    const shipSubmitter = document.getElementById("ship-submitter-button");
+  start() {
+    this.populateGameboard();
 
-    shipSubmitter.addEventListener("click", () => {
-      shipSubmit(this.player1);
-    });
+    // make the submit button work for player
+    this.player1.playerPlaceShip();
+
+    // const helperFunction = function (botBoard) {
+    //   function getRandomInt(min, max) {
+    //     const minCeiled = Math.ceil(min);
+    //     const maxFloored = Math.floor(max);
+    //     return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
+    //     // The maximum is exclusive and the minimum is inclusive
+    //   }
+
+    //   let index = getRandomInt(0, 100);
+    //   const clicked = [];
+    //   while (clicked.includes(index)) {
+    //     index = getRandomInt(0, 100);
+    //   }
+
+    //   botBoard.children[index].click();
+    // };
+
+    // for (let i = 0; i < 300; i++) {
+    //   // helperFunction(this.botBoard);
+    // }
   }
-
-  // make the ‘computer’ players capable of making random plays
-
-  // Finish it up by implementing a system that allows players to place their ships.
 }
 
 const g = new Game();
-g.populateGameboard();
-g.addShipSubmitter();
+g.start();

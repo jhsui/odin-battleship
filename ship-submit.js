@@ -8,8 +8,8 @@ const shipSubmit = function (player) {
   const shipType = document.getElementById("ship-type").value;
 
   // this X and Y are the coordinate on the gameboard
-  const X = document.getElementById("x-coordinate").value;
-  const Y = document.getElementById("y-coordinate").value;
+  const X = Number(document.getElementById("x-coordinate").value);
+  const Y = Number(document.getElementById("y-coordinate").value);
 
   const heading = document.getElementById("heading").value;
 
@@ -45,20 +45,20 @@ const shipSubmit = function (player) {
   let coorEndY;
 
   if (heading === "north") {
-    coorEndX = X;
-    coorEndY = Y - ship.length + 1;
+    coorEndX = coorStart[1];
+    coorEndY = coorStart[0] + (ship.length - 1);
   } else if (heading === "east") {
-    coorEndX = X - ship.length + 1;
-    coorEndY = Y;
+    coorEndX = coorStart[1] - (ship.length - 1);
+    coorEndY = coorStart[0];
   } else if (heading === "south") {
-    coorEndX = X;
-    coorEndY = Y + ship.length - 1;
+    coorEndX = coorStart[1];
+    coorEndY = coorStart[0] - (ship.length - 1);
   } else if (heading === "west") {
-    coorEndX = X + ship.length - 1;
-    coorEndY = Y;
+    coorEndX = coorStart[1] + (ship.length - 1);
+    coorEndY = coorStart[0];
   }
 
-  coorEnd.push(9 - coorEndY);
+  coorEnd.push(coorEndY);
   coorEnd.push(coorEndX);
 
   // TODO: check if placement is legit
@@ -80,11 +80,12 @@ const shipSubmit = function (player) {
     }
   });
 
-  // create a new gameboard without populate it!?
-  // clear gameboard first!?
+  console.log(coorStart);
+  console.log(coorEnd);
   player.gameboard.placeShip(ship, coorStart, coorEnd);
 
   // TODO: check if all three ships are placed
+  // TODO: remove the past error message in report
 };
 
 export { shipSubmit };
