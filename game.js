@@ -41,14 +41,14 @@ class Game {
   playerChess(div, i, player) {
     if (player.gameboard.receiveAttack([Math.floor(i / 10), i % 10])) {
       div.textContent = "💥";
-      if (player.gameboard.sunkShips.length === 3) {
+      if (player.gameboard.checkAllSunk()) {
         this.gameIsOver(player.type);
         return;
       }
     } else if (
       player.gameboard.receiveAttack([Math.floor(i / 10), i % 10]) === false
     ) {
-      div.textContent = "✅";
+      div.textContent = "🏳️";
     }
 
     this.changeTurn(player);

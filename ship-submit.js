@@ -24,17 +24,7 @@ const shipSubmit = function (player) {
       throw Error("❌ Ship parameter missing");
     }
   } catch (e) {
-    console.log(e.message);
-
-    const report = document.createElement("div");
-
-    report.textContent = "❌ Ship parameter missing";
-    report.style.color = "red";
-    report.classList.add("placement-error");
-
-    // shipSubmitter = document.getElementById("ship-submitter");
-    shipSubmitter.appendChild(report);
-    return;
+    player.gameboard.errorReporter(e);
   }
 
   let ship;
@@ -77,16 +67,7 @@ const shipSubmit = function (player) {
       throw Error("❌ Invalid placement");
     }
   } catch (e) {
-    console.log(e.message);
-
-    const report = document.createElement("div");
-
-    report.textContent = "❌ Invalid placement";
-    report.style.color = "red";
-    report.classList.add("placement-error");
-
-    shipSubmitter.appendChild(report);
-    return;
+    player.gameboard.errorReporter(e);
   }
 
   // coorEnd.forEach((c) => {
@@ -111,10 +92,21 @@ const shipSubmit = function (player) {
 
   console.log(coorStart);
   console.log(coorEnd);
-  player.gameboard.placeShip(ship, coorStart, coorEnd);
 
+  // disable duplicate ships
+  // ❌ there is a potential problem is that I can't add same length ship in the future
+  try {
+    if (player.gameboard.ships.some((s) => s.length === ship.length)) {
+      throw Error("❌ This ship has already been added");
+    }
+  } catch (e) {
+    player.gameboard.errorReporter(e);
+  }
+
+  // disable duplicate placement -- valid in placeShip() of Gameboard
+
+  player.gameboard.placeShip(ship, coorStart, coorEnd);
   player.gameboard.ships.push(ship);
-  // TODO: disable duplicate ships and duplicate placement
 };
 
 export { shipSubmit };
