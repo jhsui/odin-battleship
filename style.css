@@ -11,9 +11,11 @@
   display: grid;
   grid-template-columns: repeat(10, 1fr);
 
-  border: solid black;
+  border: solid white;
 
   aspect-ratio: 1 / 1;
+
+  pointer-events: none;
 }
 
 #player > div,

@@ -84,7 +84,8 @@ const shipSubmit = function (player) {
   console.log(coorEnd);
   player.gameboard.placeShip(ship, coorStart, coorEnd);
 
-  // TODO: check if all three ships are placed
+  player.gameboard.ships.push(ship);
+  // TODO: disable duplicate ships and duplicate placement
   // TODO: remove the past error message in report
 };
 

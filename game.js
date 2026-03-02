@@ -110,32 +110,74 @@ class Game {
     }
   }
 
+  startGameButton() {
+    const startButton = document.getElementById("ship-submitter-start");
+
+    startButton.addEventListener("click", () => {
+      //check if all ships are placed (ship amount is equal to BOT's)
+      try {
+        if (
+          this.player1.gameboard.ships.length !==
+          this.player2.gameboard.ships.length
+        ) {
+          throw Error("Please place all ships");
+        }
+      } catch (e) {
+        console.log(e.message);
+
+        const report = document.createElement("div");
+        report.textContent = "Please place all ships";
+        report.style.color = "red";
+
+        const shipSubmitter = document.getElementById("ship-submitter");
+        shipSubmitter.appendChild(report);
+        return;
+      }
+
+      // make BOT's gameboard being clickable
+      this.botBoard.style.pointerEvents = "auto";
+      this.turnDiv.textContent = "Turn: Player";
+    });
+  }
+
+  helperButton() {
+    const helperFunction = function (botBoard) {
+      function getRandomInt(min, max) {
+        const minCeiled = Math.ceil(min);
+        const maxFloored = Math.floor(max);
+        return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
+        // The maximum is exclusive and the minimum is inclusive
+      }
+
+      let index = getRandomInt(0, 100);
+      const clicked = [];
+      const boom = [0, 1, 10, 11, 12, 20, 21, 22];
+
+      while (clicked.includes(index) || boom.includes(index)) {
+        index = getRandomInt(0, 100);
+      }
+      clicked.push(index);
+
+      botBoard.children[index].click();
+    };
+
+    const helperButton = document.getElementById("ship-submitter-helper");
+    helperButton.addEventListener("click", () => {
+      // why does it stop before I expected?
+      for (let i = 0; i < 91; i++) {
+        helperFunction(this.botBoard);
+      }
+    });
+  }
+
   start() {
     this.populateGameboard();
 
     // make the submit button work for player
     this.player1.playerPlaceShip();
 
-    // const helperFunction = function (botBoard) {
-    //   function getRandomInt(min, max) {
-    //     const minCeiled = Math.ceil(min);
-    //     const maxFloored = Math.floor(max);
-    //     return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
-    //     // The maximum is exclusive and the minimum is inclusive
-    //   }
-
-    //   let index = getRandomInt(0, 100);
-    //   const clicked = [];
-    //   while (clicked.includes(index)) {
-    //     index = getRandomInt(0, 100);
-    //   }
-
-    //   botBoard.children[index].click();
-    // };
-
-    // for (let i = 0; i < 300; i++) {
-    //   // helperFunction(this.botBoard);
-    // }
+    this.startGameButton();
+    this.helperButton();
   }
 }
 

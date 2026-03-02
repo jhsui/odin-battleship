@@ -27,9 +27,17 @@ class Player {
     });
   }
 
-  playerClearShip() {}
+  playerClearShip() {
+    if (this.type !== "real") {
+      throw Error;
+    }
 
-  playerStartGame() {}
+    const clearButton = document.getElementById("ship-submitter-clear");
+
+    clearButton.addEventListener("click", () => {
+      this.gameboard = new Gameboard(this.type);
+    });
+  }
 }
 
 export { Player };
