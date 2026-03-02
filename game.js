@@ -81,7 +81,7 @@ class Game {
     // TODO: add gameboard based on player type (player/bot)
     for (let i = 0; i < 100; i++) {
       const div1 = document.createElement("div");
-      div1.textContent = i;
+      // div1.textContent = i;
       div1.addEventListener(
         "click",
         () => {
@@ -95,7 +95,7 @@ class Game {
 
       // div2 is for player
       const div2 = document.createElement("div");
-      div2.textContent = i;
+      // div2.textContent = i;
       div2.addEventListener(
         "click",
         () => {
@@ -107,6 +107,25 @@ class Game {
 
       this.playerBoard.appendChild(div1);
       this.botBoard.appendChild(div2);
+    }
+
+    // for (let i = 90; i < 100; i++) {
+    //   this.playerBoard.children[i].textContent = i - 90;
+    //   this.botBoard.children[i].textContent = i - 90;
+    // }
+
+    // for (let i = 0; i < 81; i++) {
+    //   if (i % 10 === 0) {
+    //     this.playerBoard.children[i].textContent = 9 - i / 10;
+    //     this.botBoard.children[i].textContent = 9 - i / 10;
+    //   }
+    // }
+
+    for (let i = 0; i < 100; i++) {
+      this.playerBoard.children[i].textContent =
+        "(" + (i % 10) + ", " + (9 - Math.floor(i / 10)) + ")";
+      this.botBoard.children[i].textContent =
+        "(" + (i % 10) + ", " + (9 - Math.floor(i / 10)) + ")";
     }
   }
 
